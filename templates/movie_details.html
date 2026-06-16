@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h5>Movie ID: {{ movie.id }}</h5>
+
+<h2>{{ movie.title }}</h2>
+
+<hr>
+
+<p>
+    <strong>Year:</strong>
+    {{ movie.year }}
+</p>
+
+<p>
+    <strong>Description:</strong>
+    {{ movie.description }}
+</p>
+
+<hr>
+
+<h4>Rate movie</h4>
+
+<form action="/rate/{{ movie.id }}"
+      method="POST">
+
+    <select
+        name="rating"
+        class="form-select">
+
+        {% for i in range(1,11) %}
+            <option value="{{ i }}">
+                {{ i }}
+            </option>
+        {% endfor %}
+
+    </select>
+
+    <br>
+
+    <button
+        class="btn btn-primary">
+
+        Save rating
+
+    </button>
+
+</form>
+
+{% endblock %}
